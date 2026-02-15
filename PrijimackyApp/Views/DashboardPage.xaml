@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PrijimackyApp.ViewModels"
+             x:Class="PrijimackyApp.Views.DashboardPage"
+             x:DataType="viewmodels:DashboardViewModel"
+             Title="Přijímačky">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- User Stats Header -->
+            <Frame BackgroundColor="#F5F5F5" Padding="20" CornerRadius="15">
+                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+
+                    <!-- Welcome Text -->
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="5">
+                        <Label Text="{Binding UserName, StringFormat='Ahoj, {0}! 👋'}"
+                               FontSize="24"
+                               FontAttributes="Bold"/>
+                        <Label Text="Pokračuj v učení a dosáhni svých cílů!"
+                               FontSize="14"
+                               TextColor="Gray"/>
+                    </VerticalStackLayout>
+
+                    <!-- Hearts -->
+                    <HorizontalStackLayout Grid.Row="0" Grid.Column="1" VerticalOptions="Center">
+                        <Label Text="❤️" FontSize="24"/>
+                        <Label Text="{Binding CurrentHearts}"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               Margin="5,0,0,0"/>
+                        <Label Text="{Binding MaxHearts, StringFormat='/{0}'}"
+                               FontSize="16"
+                               TextColor="Gray"/>
+                    </HorizontalStackLayout>
+
+                    <!-- Stats -->
+                    <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                          Spacing="20"
+                                          Margin="0,15,0,0">
+                        <Frame Padding="10" BackgroundColor="White" CornerRadius="10">
+                            <HorizontalStackLayout Spacing="5">
+                                <Label Text="⭐" FontSize="20"/>
+                                <Label Text="{Binding TotalXP, StringFormat='{0} XP'}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"/>
+                            </HorizontalStackLayout>
+                        </Frame>
+
+                        <Frame Padding="10" BackgroundColor="White" CornerRadius="10">
+                            <HorizontalStackLayout Spacing="5">
+                                <Label Text="🔥" FontSize="20"/>
+                                <Label Text="{Binding Streak, StringFormat='{0} dní'}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"/>
+                            </HorizontalStackLayout>
+                        </Frame>
+                    </HorizontalStackLayout>
+                </Grid>
+            </Frame>
+
+            <!-- Categories Title -->
+            <Label Text="Kategorie"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   Margin="0,10,0,0"/>
+
+            <!-- Categories List -->
+            <CollectionView ItemsSource="{Binding Categories}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="viewmodels:CategoryCard">
+                        <Frame Padding="0" Margin="0,0,0,15" CornerRadius="15">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:DashboardViewModel}}, Path=OpenCategoryCommand}"
+                                    CommandParameter="{Binding Category}"/>
+                            </Frame.GestureRecognizers>
+
+                            <Grid Padding="20" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*">
+
+                                <!-- Icon -->
+                                <Frame Grid.Row="0" Grid.RowSpan="2" Grid.Column="0"
+                                       Padding="15"
+                                       CornerRadius="15"
+                                       BackgroundColor="{Binding Color}"
+                                       VerticalOptions="Center"
+                                       Margin="0,0,15,0">
+                                    <Label Text="{Binding Icon}" FontSize="32"/>
+                                </Frame>
+
+                                <!-- Category Name -->
+                                <Label Grid.Row="0" Grid.Column="1"
+                                       Text="{Binding Name}"
+                                       FontSize="20"
+                                       FontAttributes="Bold"/>
+
+                                <!-- Description -->
+                                <Label Grid.Row="1" Grid.Column="1"
+                                       Text="{Binding Description}"
+                                       FontSize="14"
+                                       TextColor="Gray"/>
+
+                                <!-- Progress -->
+                                <VerticalStackLayout Grid.Row="2" Grid.Column="1" Margin="0,10,0,0">
+                                    <Label Text="{Binding CompletedLessons, StringFormat='{0} z'}"
+                                           FontSize="12">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding CompletedLessons}"/>
+                                                <Span Text=" z "/>
+                                                <Span Text="{Binding TotalLessons}"/>
+                                                <Span Text=" lekcí hotovo"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                    <ProgressBar Progress="{Binding Progress}"
+                                               ProgressColor="{Binding Color}"
+                                               HeightRequest="8"
+                                               Margin="0,5,0,0"/>
+                                </VerticalStackLayout>
+
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

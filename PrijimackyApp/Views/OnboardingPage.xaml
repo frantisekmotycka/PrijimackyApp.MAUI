@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PrijimackyApp.ViewModels"
+             x:Class="PrijimackyApp.Views.OnboardingPage"
+             x:DataType="viewmodels:OnboardingViewModel"
+             Title="Vítejte"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="Center">
+
+            <!-- Logo/Title -->
+            <Label Text="🎓"
+                   FontSize="72"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Přijímačky"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Připrav se na přijímací zkoušky s interaktivními lekcemi a kvízy!"
+                   FontSize="16"
+                   TextColor="Gray"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,0,0,20"/>
+
+            <!-- Name Input -->
+            <Label Text="Jak se jmenuješ?" FontSize="18" FontAttributes="Bold"/>
+            <Entry Text="{Binding UserName}"
+                   Placeholder="Zadej své jméno"
+                   FontSize="16"/>
+
+            <!-- Exam Type Selection -->
+            <Label Text="Kam se chceš dostat?" FontSize="18" FontAttributes="Bold" Margin="0,20,0,0"/>
+
+            <CollectionView ItemsSource="{Binding ExamTypes}"
+                           SelectionMode="Single"
+                           SelectedItem="{Binding SelectedExamType}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="viewmodels:ExamTypeOption">
+                        <Border Padding="15"
+                                Margin="0,5"
+                                BackgroundColor="#F5F5F5"
+                                StrokeThickness="3"
+                                Stroke="Transparent">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border"
+                                            Binding="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=SelectedItem}"
+                                            Value="{Binding .}">
+                                    <Setter Property="Stroke" Value="#4CAF50"/>
+                                    <Setter Property="BackgroundColor" Value="#E8F5E9"/>
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Label Text="{Binding Name}" FontSize="16"/>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Start Button -->
+            <Button Text="Začít! 🚀"
+                    Command="{Binding CompleteOnboardingCommand}"
+                    BackgroundColor="#4CAF50"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    Padding="20"
+                    Margin="0,30,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

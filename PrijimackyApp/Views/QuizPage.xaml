@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PrijimackyApp.ViewModels"
+             x:Class="PrijimackyApp.Views.QuizPage"
+             x:DataType="viewmodels:QuizViewModel"
+             Title="Kvíz">
+
+    <Grid>
+        <!-- Quiz Content -->
+        <ScrollView IsVisible="{Binding QuizCompleted, Converter={StaticResource InvertedBoolConverter}}">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <!-- Progress -->
+                <Frame BackgroundColor="#F5F5F5" Padding="15" CornerRadius="10">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="Otázka" FontSize="16"/>
+                        <Label Text="{Binding CurrentQuestionIndex, Converter={StaticResource AddOneConverter}}"
+                               FontSize="16" FontAttributes="Bold"/>
+                        <Label Text="/" FontSize="16"/>
+                        <Label Text="{Binding Questions.Count}" FontSize="16"/>
+                    </HorizontalStackLayout>
+                </Frame>
+
+                <!-- Question -->
+                <Frame Padding="20" BackgroundColor="#E3F2FD" CornerRadius="15">
+                    <Label Text="{Binding CurrentQuestion.Question}"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"/>
+                </Frame>
+
+                <!-- Answers -->
+                <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding CurrentQuestion.Options}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="{x:Type x:String}">
+                            <Frame Padding="15" CornerRadius="12">
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:QuizViewModel}}, Path=SelectAnswerCommand}"
+                                        CommandParameter="{Binding Source={RelativeSource AncestorType={x:Type Frame}}, Path=BindingContext}"/>
+                                </Frame.GestureRecognizers>
+                                <Label Text="{Binding .}" FontSize="16" HorizontalTextAlignment="Center"/>
+                            </Frame>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <!-- Score Display -->
+                <Frame BackgroundColor="#F5F5F5" Padding="15" CornerRadius="10" IsVisible="{Binding IsAnswered}">
+                    <Label Text="{Binding CorrectAnswers, StringFormat='Správně: {0}'}"
+                           FontSize="16"
+                           HorizontalTextAlignment="Center"/>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Quiz Results -->
+        <VerticalStackLayout Padding="20" Spacing="30"
+                            IsVisible="{Binding QuizCompleted}"
+                            VerticalOptions="Center">
+
+            <Label Text="🎉" FontSize="72" HorizontalOptions="Center"/>
+
+            <Label Text="Lekce dokončena!"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"/>
+
+            <Frame Padding="20" BackgroundColor="#E8F5E9" CornerRadius="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding CorrectAnswers, StringFormat='Správně: {0}'}"
+                           FontSize="18"
+                           HorizontalTextAlignment="Center">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Správně: "/>
+                                <Span Text="{Binding CorrectAnswers}" FontAttributes="Bold"/>
+                                <Span Text=" z "/>
+                                <Span Text="{Binding Questions.Count}" FontAttributes="Bold"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+
+                    <Label Text="{Binding EarnedStars, StringFormat='Získané hvězdy: {0}'}"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"/>
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+                        <Label Text="⭐" FontSize="32" IsVisible="{Binding EarnedStars, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0}"/>
+                        <Label Text="⭐" FontSize="32" IsVisible="{Binding EarnedStars, Converter={StaticResource GreaterThanConverter}, ConverterParameter=1}"/>
+                        <Label Text="⭐" FontSize="32" IsVisible="{Binding EarnedStars, Converter={StaticResource GreaterThanConverter}, ConverterParameter=2}"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Zpět na lekce"
+                    Command="{Binding GoBackCommand}"
+                    BackgroundColor="#4CAF50"
+                    TextColor="White"
+                    FontSize="18"
+                    Padding="20"/>
+
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>

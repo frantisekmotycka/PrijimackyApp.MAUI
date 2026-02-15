@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PrijimackyApp.ViewModels"
+             x:Class="PrijimackyApp.Views.TestPage"
+             x:DataType="viewmodels:TestViewModel"
+             Title="Database Test">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="🧪 Database Test Page"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <!-- Test Output -->
+            <Frame BorderColor="LightGray" Padding="15">
+                <Label Text="{Binding TestOutput}"
+                       FontSize="14"
+                       LineBreakMode="WordWrap"/>
+            </Frame>
+
+            <!-- User List -->
+            <Label Text="Uživatelé:" FontAttributes="Bold" FontSize="16"/>
+            <CollectionView ItemsSource="{Binding Users}"
+                           HeightRequest="150">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="10" Margin="0,5">
+                            <Label Text="{Binding .}" FontSize="12"/>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Test Buttons -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+
+                <Button Grid.Row="0" Grid.Column="0"
+                        Text="➕ Vytvořit uživatele"
+                        Command="{Binding TestCreateUserCommand}"
+                        BackgroundColor="#4CAF50"
+                        TextColor="White"/>
+
+                <Button Grid.Row="0" Grid.Column="1"
+                        Text="📊 Načíst uživatele"
+                        Command="{Binding LoadUsersCommand}"
+                        BackgroundColor="#2196F3"
+                        TextColor="White"/>
+
+                <Button Grid.Row="1" Grid.Column="0"
+                        Text="⭐ Přidat XP (+50)"
+                        Command="{Binding TestAddXPCommand}"
+                        BackgroundColor="#FF9800"
+                        TextColor="White"/>
+
+                <Button Grid.Row="1" Grid.Column="1"
+                        Text="📚 Uložit lekci"
+                        Command="{Binding TestSaveLessonCommand}"
+                        BackgroundColor="#9C27B0"
+                        TextColor="White"/>
+
+                <Button Grid.Row="2" Grid.Column="0"
+                        Text="❤️ Použít srdce"
+                        Command="{Binding TestUseHeartCommand}"
+                        BackgroundColor="#E91E63"
+                        TextColor="White"/>
+
+                <Button Grid.Row="2" Grid.Column="1"
+                        Text="💚 Regenerovat srdce"
+                        Command="{Binding TestRegenerateHeartsCommand}"
+                        BackgroundColor="#009688"
+                        TextColor="White"/>
+
+                <Button Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2"
+                        Text="🗑️ Vymazat databázi"
+                        Command="{Binding ClearDatabaseCommand}"
+                        BackgroundColor="#F44336"
+                        TextColor="White"/>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PrijimackyApp.ViewModels"
+             x:Class="PrijimackyApp.Views.LessonTreePage"
+             x:DataType="viewmodels:LessonTreeViewModel"
+             Title="{Binding CategoryName}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Header -->
+            <Frame BackgroundColor="#F5F5F5" Padding="20" CornerRadius="15">
+                <HorizontalStackLayout Spacing="15">
+                    <Label Text="{Binding CategoryIcon}" FontSize="48"/>
+                    <VerticalStackLayout VerticalOptions="Center">
+                        <Label Text="{Binding CategoryName}"
+                               FontSize="24"
+                               FontAttributes="Bold"/>
+                        <Label Text="Vyber lekci a začni se učit!"
+                               FontSize="14"
+                               TextColor="Gray"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- Lessons List -->
+            <CollectionView ItemsSource="{Binding Lessons}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="viewmodels:LessonItem">
+                        <Frame Padding="15" Margin="0,5" CornerRadius="12"
+                               BackgroundColor="{Binding IsLocked, Converter={StaticResource BoolToColorConverter}}">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:LessonTreeViewModel}}, Path=StartLessonCommand}"
+                                    CommandParameter="{Binding LessonNumber}"/>
+                            </Frame.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+
+                                <!-- Lesson Number & Status -->
+                                <Frame Grid.Column="0"
+                                       Padding="10"
+                                       CornerRadius="10"
+                                       BackgroundColor="White"
+                                       VerticalOptions="Center">
+                                    <Label Text="{Binding LessonNumber}" FontSize="20" FontAttributes="Bold"/>
+                                </Frame>
+
+                                <!-- Lesson Info -->
+                                <VerticalStackLayout Grid.Column="1" Margin="15,0" VerticalOptions="Center">
+                                    <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold"/>
+                                    <Label Text="{Binding StarsDisplay}" FontSize="14" IsVisible="{Binding IsCompleted}"/>
+                                </VerticalStackLayout>
+
+                                <!-- Status Icon -->
+                                <Label Grid.Column="2"
+                                       Text="{Binding StatusIcon}"
+                                       FontSize="28"
+                                       VerticalOptions="Center"/>
+
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
