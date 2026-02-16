@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "8/8ZEXMRUhY=",
+  "dgSpecHash": "X2VFD7upuF0=",
   "success": true,
   "projectFilePath": "C:\\Projects\\prijimacky maui - claude\\PrijimackyApp.MAUI\\PrijimackyApp\\PrijimackyApp.csproj",
   "expectedPackageFiles": [
@@ -133,6 +133,10 @@
     "C:\\Users\\dell\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.13\\microsoft.netcore.app.ref.9.0.13.nupkg.sha512",
     "C:\\Users\\dell\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.13\\microsoft.netcore.app.ref.9.0.13.nupkg.sha512",
     "C:\\Users\\dell\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.13\\microsoft.netcore.app.ref.9.0.13.nupkg.sha512",
+    "C:\\Users\\dell\\.nuget\\packages\\microsoft.netcore.app.runtime.win-x64\\9.0.6\\microsoft.netcore.app.runtime.win-x64.9.0.6.nupkg.sha512",
+    "C:\\Users\\dell\\.nuget\\packages\\microsoft.windowsdesktop.app.runtime.win-x64\\9.0.6\\microsoft.windowsdesktop.app.runtime.win-x64.9.0.6.nupkg.sha512",
+    "C:\\Users\\dell\\.nuget\\packages\\microsoft.aspnetcore.app.runtime.win-x64\\9.0.6\\microsoft.aspnetcore.app.runtime.win-x64.9.0.6.nupkg.sha512",
+    "C:\\Users\\dell\\.nuget\\packages\\microsoft.netcore.app.crossgen2.win-x64\\9.0.6\\microsoft.netcore.app.crossgen2.win-x64.9.0.6.nupkg.sha512",
     "C:\\Users\\dell\\.nuget\\packages\\microsoft.windows.sdk.net.ref\\10.0.19041.57\\microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg.sha512"
   ],
   "logs": []

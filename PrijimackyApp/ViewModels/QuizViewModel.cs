@@ -113,9 +113,13 @@ public partial class QuizViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private async Task SelectAnswer(int answerIndex)
+    private async Task SelectAnswer(string answer)
     {
-        if (IsAnswered || CurrentQuestion == null) return;
+        if (IsAnswered || CurrentQuestion == null || string.IsNullOrEmpty(answer)) return;
+
+        // Find the index of the selected answer
+        int answerIndex = CurrentQuestion.Options.IndexOf(answer);
+        if (answerIndex == -1) return;
 
         IsAnswered = true;
         CurrentQuestion.SelectedAnswer = answerIndex;
@@ -176,7 +180,7 @@ public partial class QuizViewModel : ObservableObject
     [RelayCommand]
     private async Task GoBack()
     {
-        await Shell.Current.GoToAsync("..");
+        await Shell.Current.Navigation.PopAsync();
     }
 }
 

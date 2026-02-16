@@ -15,7 +15,8 @@
       "Bash(\"C:/android-sdk/platform-tools/adb.exe\" shell am force-stop com.companyname.prijimackyapp)",
       "Bash(\"C:/android-sdk/platform-tools/adb.exe\" shell monkey -p com.companyname.prijimackyapp -c android.intent.category.LAUNCHER 1)",
       "Bash(\"C:/android-sdk/platform-tools/adb.exe\" logcat -d)",
-      "Bash(\"C:/android-sdk/platform-tools/adb.exe\" shell dumpsys activity activities)"
+      "Bash(\"C:/android-sdk/platform-tools/adb.exe\" shell dumpsys activity activities)",
+      "Bash(\"C:\\\\android-sdk\\\\platform-tools\\\\adb.exe\" logcat -d)"
     ]
   }
 }

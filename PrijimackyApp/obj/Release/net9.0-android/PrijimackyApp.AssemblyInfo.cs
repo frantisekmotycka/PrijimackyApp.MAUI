@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PrijimackyApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+1aee0b00724ebc18090769b76cb18781e5fd6545")]
 [assembly: System.Reflection.AssemblyProductAttribute("PrijimackyApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PrijimackyApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

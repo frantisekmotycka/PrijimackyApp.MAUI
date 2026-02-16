@@ -8,7 +8,8 @@ public class Hearts
     [PrimaryKey, AutoIncrement]
     public int Id { get; set; }
 
-    [NotNull, Indexed, Unique]
+    [NotNull]
+    [Unique]
     public int UserId { get; set; }
 
     public int CurrentHearts { get; set; } = 5; // Default starting hearts

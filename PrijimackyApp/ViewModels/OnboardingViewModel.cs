@@ -54,7 +54,7 @@ public partial class OnboardingViewModel : ObservableObject
             Preferences.Set("CurrentUserId", user.Id);
 
             // Navigate to Dashboard
-            await Shell.Current.GoToAsync("DashboardPage");
+            await Shell.Current.GoToAsync("///DashboardPage");
         }
         catch (Exception ex)
         {

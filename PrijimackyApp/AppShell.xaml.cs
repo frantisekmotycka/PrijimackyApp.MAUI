@@ -10,7 +10,7 @@ public partial class AppShell : Shell
 
 		// Register routes for navigation
 		Routing.RegisterRoute("OnboardingPage", typeof(OnboardingPage));
-		Routing.RegisterRoute("DashboardPage", typeof(DashboardPage));
+		// DashboardPage is already defined in Shell, don't register twice
 		Routing.RegisterRoute("LessonTreePage", typeof(LessonTreePage));
 		Routing.RegisterRoute("QuizPage", typeof(QuizPage));
 		Routing.RegisterRoute("TestPage", typeof(TestPage));

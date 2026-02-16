@@ -14,6 +14,8 @@
             <!-- Converters -->
             <converters:InvertedBoolConverter x:Key="InvertedBoolConverter" />
             <converters:BoolToColorConverter x:Key="BoolToColorConverter" />
+            <converters:AddOneConverter x:Key="AddOneConverter" />
+            <converters:GreaterThanConverter x:Key="GreaterThanConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

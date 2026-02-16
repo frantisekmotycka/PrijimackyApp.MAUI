@@ -454,3 +454,4 @@ C:\Projects\prijimacky maui - claude\PrijimackyApp.MAUI\PrijimackyApp\obj\Releas
 C:\Projects\prijimacky maui - claude\PrijimackyApp.MAUI\PrijimackyApp\obj\Release\net9.0-android\stamp\_GenerateJavaStubs.stamp
 C:\Projects\prijimacky maui - claude\PrijimackyApp.MAUI\PrijimackyApp\obj\Release\net9.0-android\stamp\_GeneratePackageManagerJava.stamp
 C:\Projects\prijimacky maui - claude\PrijimackyApp.MAUI\PrijimackyApp\obj\Release\net9.0-android\stamp\_ResolveLibraryProjectImports.stamp
+C:\Projects\prijimacky maui - claude\PrijimackyApp.MAUI\PrijimackyApp\obj\Release\net9.0-android\PrijimackyApp.sourcelink.json

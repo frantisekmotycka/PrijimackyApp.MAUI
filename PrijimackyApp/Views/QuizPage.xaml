@@ -38,7 +38,7 @@
                                 <Frame.GestureRecognizers>
                                     <TapGestureRecognizer
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:QuizViewModel}}, Path=SelectAnswerCommand}"
-                                        CommandParameter="{Binding Source={RelativeSource AncestorType={x:Type Frame}}, Path=BindingContext}"/>
+                                        CommandParameter="{Binding .}"/>
                                 </Frame.GestureRecognizers>
                                 <Label Text="{Binding .}" FontSize="16" HorizontalTextAlignment="Center"/>
                             </Frame>
