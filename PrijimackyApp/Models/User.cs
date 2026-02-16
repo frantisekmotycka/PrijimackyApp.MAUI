@@ -21,6 +21,10 @@ public class User
 
     public bool OnboardingCompleted { get; set; } = false;
 
+    public bool HasPremium { get; set; } = false;
+
+    public DateTime? PremiumExpiresAt { get; set; } = null;
+
     [NotNull]
     public DateTime CreatedAt { get; set; } = DateTime.Now;
 

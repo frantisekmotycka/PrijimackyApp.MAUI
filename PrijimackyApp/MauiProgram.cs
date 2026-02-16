@@ -28,6 +28,7 @@ public static class MauiProgram
 		builder.Services.AddTransient<DashboardViewModel>();
 		builder.Services.AddTransient<LessonTreeViewModel>();
 		builder.Services.AddTransient<QuizViewModel>();
+		builder.Services.AddTransient<ShopViewModel>();
 
 		// Register Pages
 		builder.Services.AddTransient<TestPage>();
@@ -35,6 +36,7 @@ public static class MauiProgram
 		builder.Services.AddTransient<DashboardPage>();
 		builder.Services.AddTransient<LessonTreePage>();
 		builder.Services.AddTransient<QuizPage>();
+		builder.Services.AddTransient<ShopPage>();
 
 #if DEBUG
 		builder.Logging.AddDebug();

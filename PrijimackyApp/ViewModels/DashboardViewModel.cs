@@ -132,6 +132,50 @@ public partial class DashboardViewModel : ObservableObject
         await LoadUserDataAsync();
         await LoadCategoriesAsync();
     }
+
+    [RelayCommand]
+    private async Task ShowHeartsInfo()
+    {
+        var hearts = await _database.GetHeartsAsync(_currentUserId);
+        if (hearts == null) return;
+
+        var now = DateTime.Now;
+        var minutesSinceLastRegen = (now - hearts.LastRegenerationAt).TotalMinutes;
+        var minutesUntilNextHeart = hearts.MinutesPerHeart - (minutesSinceLastRegen % hearts.MinutesPerHeart);
+        var timeUntilNextHeart = TimeSpan.FromMinutes(minutesUntilNextHeart);
+
+        string message = $"Máš {hearts.CurrentHearts} z {hearts.MaxHearts} srdíček.\n\n";
+
+        if (hearts.CurrentHearts < hearts.MaxHearts)
+        {
+            message += $"Další srdíčko za: {timeUntilNextHeart:mm\\:ss}\n";
+            message += $"Regenerace: 1 srdíčko každých {hearts.MinutesPerHeart} minut\n\n";
+        }
+        else
+        {
+            message += "Máš plný počet srdíček! ❤️\n\n";
+        }
+
+        if (hearts.HeartsCredit > 0)
+        {
+            message += $"Bonusová srdíčka: {hearts.HeartsCredit}\n\n";
+        }
+
+        message += "Srdíčka se odečítají za každou chybnou odpověď v kvízu.";
+
+        // ZMĚNA: Přidat tlačítko pro obchod
+        bool openShop = await Shell.Current.DisplayAlert(
+            "Srdíčka ❤️",
+            message,
+            "Otevřít obchod",
+            "Zavřít"
+        );
+
+        if (openShop)
+        {
+            await Shell.Current.GoToAsync("ShopPage");
+        }
+    }
 }
 
 public class CategoryCard

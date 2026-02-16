@@ -77,6 +77,12 @@ build_metadata.AdditionalFiles.ManifestResourceName = PrijimackyApp.Views.QuizPa
 build_metadata.AdditionalFiles.TargetPath = Views\QuizPage.xaml
 build_metadata.AdditionalFiles.RelativePath = Views\QuizPage.xaml
 
+[C:/Projects/prijimacky maui - claude/PrijimackyApp.MAUI/PrijimackyApp/Views/ShopPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PrijimackyApp.Views.ShopPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\ShopPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\ShopPage.xaml
+
 [C:/Projects/prijimacky maui - claude/PrijimackyApp.MAUI/PrijimackyApp/Views/TestPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PrijimackyApp.Views.TestPage.xaml

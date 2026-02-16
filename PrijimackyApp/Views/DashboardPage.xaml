@@ -25,6 +25,9 @@
 
                     <!-- Hearts -->
                     <HorizontalStackLayout Grid.Row="0" Grid.Column="1" VerticalOptions="Center">
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ShowHeartsInfoCommand}"/>
+                        </HorizontalStackLayout.GestureRecognizers>
                         <Label Text="❤️" FontSize="24"/>
                         <Label Text="{Binding CurrentHearts}"
                                FontSize="20"

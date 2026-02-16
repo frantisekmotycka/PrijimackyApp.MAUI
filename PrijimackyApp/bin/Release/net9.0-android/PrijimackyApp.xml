@@ -4,7 +4,21 @@
         <name>PrijimackyApp</name>
     </assembly>
     <members>
+        <member name="M:PrijimackyApp.Services.DatabaseService.CopyDatabaseFromResourcesAsync(System.String)">
+            <summary>
+            Zkopíruje předpřipravenou databázi z Resources/Raw do AppDataDirectory
+            Volá se pouze pokud databáze ještě neexistuje
+            </summary>
+        </member>
+        <member name="M:PrijimackyApp.Services.DatabaseService.GenerateInitialDatabaseAsync(System.String)">
+            <summary>
+            Pomocná metoda pro vygenerování předpřipravené databáze
+            Použijte ji pro vytvoření počátečního prijimacky.db3 souboru
+            Zavolejte ji manuálně a výsledný soubor zkopírujte do Resources/Raw
+            </summary>
+        </member>
         <member name="T:PrijimackyApp.ViewModels.DashboardViewModel">
+            <inheritdoc/>
             <inheritdoc/>
             <inheritdoc/>
             <inheritdoc/>
@@ -38,6 +52,12 @@
         </member>
         <member name="P:PrijimackyApp.ViewModels.DashboardViewModel.RefreshDataCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.DashboardViewModel.RefreshData"/>.</summary>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.DashboardViewModel.showHeartsInfoCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.DashboardViewModel.ShowHeartsInfoCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.DashboardViewModel.ShowHeartsInfoCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.DashboardViewModel.ShowHeartsInfo"/>.</summary>
         </member>
         <member name="T:PrijimackyApp.ViewModels.LessonTreeViewModel">
             <inheritdoc/>
@@ -130,6 +150,29 @@
         </member>
         <member name="P:PrijimackyApp.ViewModels.QuizViewModel.GoBackCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.QuizViewModel.GoBack"/>.</summary>
+        </member>
+        <member name="T:PrijimackyApp.ViewModels.ShopViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.ShopViewModel.ShopItems">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.ShopViewModel._shopItems"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.ShopViewModel.IsProcessing">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.ShopViewModel._isProcessing"/>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.ShopViewModel.purchaseItemCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.ShopViewModel.PurchaseItemCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.ShopViewModel.PurchaseItemCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.ShopViewModel.PurchaseItem(PrijimackyApp.Models.ShopItem)"/>.</summary>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.ShopViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.ShopViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.ShopViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.ShopViewModel.GoBack"/>.</summary>
         </member>
         <member name="T:PrijimackyApp.ViewModels.TestViewModel">
             <inheritdoc/>
@@ -258,6 +301,12 @@
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.EarnedStars">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "EarnedStars" generated properties.</summary>
         </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ShopItems">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ShopItems" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsProcessing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsProcessing" generated properties.</summary>
+        </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TestOutput">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TestOutput" generated properties.</summary>
         </member>
@@ -326,6 +375,12 @@
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.EarnedStars">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "EarnedStars" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ShopItems">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ShopItems" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsProcessing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsProcessing" generated properties.</summary>
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TestOutput">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TestOutput" generated properties.</summary>

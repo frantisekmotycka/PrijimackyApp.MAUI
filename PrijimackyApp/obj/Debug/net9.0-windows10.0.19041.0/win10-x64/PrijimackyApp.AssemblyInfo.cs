@@ -17,7 +17,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PrijimackyApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+1aee0b00724ebc18090769b76cb18781e5fd6545")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+d749f2b8fb561e88bd2ddad4f3112b45838d8bbe")]
 [assembly: System.Reflection.AssemblyProductAttribute("PrijimackyApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PrijimackyApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

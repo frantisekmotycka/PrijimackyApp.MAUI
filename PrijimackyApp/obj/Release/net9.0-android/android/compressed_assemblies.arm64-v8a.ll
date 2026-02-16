@@ -436,7 +436,7 @@ target triple = "aarch64-unknown-linux-android21"
 		ptr @__compressedAssemblyData_82; uint8_t* data
 	}, ; 82: Xamarin.KotlinX.Serialization.Core.Jvm
 	%struct.CompressedAssemblyDescriptor {
-		i32 233984, ; uint32_t uncompressed_file_size
+		i32 270336, ; uint32_t uncompressed_file_size
 		i1 false, ; bool loaded
 		ptr @__compressedAssemblyData_83; uint8_t* data
 	}, ; 83: PrijimackyApp
@@ -735,7 +735,7 @@ target triple = "aarch64-unknown-linux-android21"
 @__compressedAssemblyData_80 = internal dso_local global [86016 x i8] zeroinitializer, align 1
 @__compressedAssemblyData_81 = internal dso_local global [18432 x i8] zeroinitializer, align 1
 @__compressedAssemblyData_82 = internal dso_local global [89600 x i8] zeroinitializer, align 1
-@__compressedAssemblyData_83 = internal dso_local global [233984 x i8] zeroinitializer, align 1
+@__compressedAssemblyData_83 = internal dso_local global [270336 x i8] zeroinitializer, align 1
 @__compressedAssemblyData_84 = internal dso_local global [24064 x i8] zeroinitializer, align 1
 @__compressedAssemblyData_85 = internal dso_local global [14848 x i8] zeroinitializer, align 1
 @__compressedAssemblyData_86 = internal dso_local global [9216 x i8] zeroinitializer, align 1

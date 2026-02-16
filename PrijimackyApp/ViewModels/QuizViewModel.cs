@@ -42,67 +42,39 @@ public partial class QuizViewModel : ObservableObject
     public QuizViewModel(DatabaseService database)
     {
         _database = database;
+        _currentUserId = Preferences.Get("CurrentUserId", 0);
     }
 
     partial void OnCategoryChanged(string value)
     {
-        LoadQuestions();
+        _ = LoadQuestionsAsync();
     }
 
-    private void LoadQuestions()
+    private async Task LoadQuestionsAsync()
     {
-        // Sample questions - in production, these would come from a database or API
         Questions.Clear();
 
-        if (Category == "math")
+        _currentUserId = Preferences.Get("CurrentUserId", 0);
+        if (_currentUserId == 0) return;
+
+        var user = await _database.GetUserAsync(_currentUserId);
+        if (user == null) return;
+
+        // Načíst otázky z databáze
+        var dbQuestions = await _database.GetQuestionsByLessonAsync(
+            user.ExamType,
+            Category,
+            LessonNumber
+        );
+
+        // Převést na QuizQuestion objekty
+        foreach (var q in dbQuestions)
         {
             Questions.Add(new QuizQuestion
             {
-                Question = "Kolik je 2 + 2?",
-                Options = new() { "3", "4", "5", "6" },
-                CorrectAnswer = 1
-            });
-            Questions.Add(new QuizQuestion
-            {
-                Question = "Kolik je 10 × 5?",
-                Options = new() { "15", "50", "55", "100" },
-                CorrectAnswer = 1
-            });
-            Questions.Add(new QuizQuestion
-            {
-                Question = "Jaký je výsledek 100 ÷ 4?",
-                Options = new() { "20", "25", "30", "40" },
-                CorrectAnswer = 1
-            });
-        }
-        else if (Category == "czech")
-        {
-            Questions.Add(new QuizQuestion
-            {
-                Question = "Které slovo je podstatné jméno?",
-                Options = new() { "Běžet", "Dům", "Rychlý", "Dobře" },
-                CorrectAnswer = 1
-            });
-            Questions.Add(new QuizQuestion
-            {
-                Question = "Kolik samohlásek má čeština?",
-                Options = new() { "3", "5", "7", "10" },
-                CorrectAnswer = 1
-            });
-        }
-        else if (Category == "english")
-        {
-            Questions.Add(new QuizQuestion
-            {
-                Question = "What is the English word for 'pes'?",
-                Options = new() { "Cat", "Dog", "Bird", "Fish" },
-                CorrectAnswer = 1
-            });
-            Questions.Add(new QuizQuestion
-            {
-                Question = "How do you say 'dobrý den' in English?",
-                Options = new() { "Goodbye", "Hello", "Thank you", "Please" },
-                CorrectAnswer = 1
+                Question = q.QuestionText,
+                Options = q.Options, // Použije se helper property z Question modelu
+                CorrectAnswer = q.CorrectAnswerIndex
             });
         }
 
@@ -128,6 +100,34 @@ public partial class QuizViewModel : ObservableObject
         {
             CorrectAnswers++;
             CurrentQuestion.IsCorrect = true;
+        }
+        else
+        {
+            // Zkontrolovat, jestli má uživatel Premium
+            var user = await _database.GetUserAsync(_currentUserId);
+            bool hasPremium = user != null && await _database.CheckAndUpdatePremiumStatusAsync(_currentUserId);
+
+            if (!hasPremium)
+            {
+                // Deduct heart for wrong answer
+                bool heartUsed = await _database.UseHeartAsync(_currentUserId);
+                if (!heartUsed)
+                {
+                    // No hearts left - show alert with shop option
+                    bool openShop = await Shell.Current.DisplayAlert(
+                        "Došly ti srdíčka",
+                        "Nemáš žádná srdíčka. Počkej na jejich regeneraci nebo si můžeš koupit další v obchodě.",
+                        "Otevřít obchod",
+                        "Zavřít"
+                    );
+
+                    if (openShop)
+                    {
+                        await Shell.Current.GoToAsync("ShopPage");
+                    }
+                }
+            }
+            // else: Premium aktivní, srdíčko se neodečítá
         }
 
         await Task.Delay(1500); // Show result for 1.5 seconds

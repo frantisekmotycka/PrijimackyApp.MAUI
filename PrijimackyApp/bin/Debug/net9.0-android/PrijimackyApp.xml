@@ -1,0 +1,392 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>PrijimackyApp</name>
+    </assembly>
+    <members>
+        <member name="M:PrijimackyApp.Services.DatabaseService.CopyDatabaseFromResourcesAsync(System.String)">
+            <summary>
+            Zkopíruje předpřipravenou databázi z Resources/Raw do AppDataDirectory
+            Volá se pouze pokud databáze ještě neexistuje
+            </summary>
+        </member>
+        <member name="M:PrijimackyApp.Services.DatabaseService.GenerateInitialDatabaseAsync(System.String)">
+            <summary>
+            Pomocná metoda pro vygenerování předpřipravené databáze
+            Použijte ji pro vytvoření počátečního prijimacky.db3 souboru
+            Zavolejte ji manuálně a výsledný soubor zkopírujte do Resources/Raw
+            </summary>
+        </member>
+        <member name="T:PrijimackyApp.ViewModels.DashboardViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.DashboardViewModel.UserName">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.DashboardViewModel._userName"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.DashboardViewModel.TotalXP">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.DashboardViewModel._totalXP"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.DashboardViewModel.Streak">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.DashboardViewModel._streak"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.DashboardViewModel.CurrentHearts">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.DashboardViewModel._currentHearts"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.DashboardViewModel.MaxHearts">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.DashboardViewModel._maxHearts"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.DashboardViewModel.Categories">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.DashboardViewModel._categories"/>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.DashboardViewModel.openCategoryCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.DashboardViewModel.OpenCategoryCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.DashboardViewModel.OpenCategoryCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.DashboardViewModel.OpenCategory(System.String)"/>.</summary>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.DashboardViewModel.refreshDataCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.DashboardViewModel.RefreshDataCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.DashboardViewModel.RefreshDataCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.DashboardViewModel.RefreshData"/>.</summary>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.DashboardViewModel.showHeartsInfoCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.DashboardViewModel.ShowHeartsInfoCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.DashboardViewModel.ShowHeartsInfoCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.DashboardViewModel.ShowHeartsInfo"/>.</summary>
+        </member>
+        <member name="T:PrijimackyApp.ViewModels.LessonTreeViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.LessonTreeViewModel.Category">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.LessonTreeViewModel._category"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.LessonTreeViewModel.CategoryName">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.LessonTreeViewModel._categoryName"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.LessonTreeViewModel.CategoryIcon">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.LessonTreeViewModel._categoryIcon"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.LessonTreeViewModel.Lessons">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.LessonTreeViewModel._lessons"/>
+        </member>
+        <member name="M:PrijimackyApp.ViewModels.LessonTreeViewModel.OnCategoryChanged(System.String)">
+            <summary>Executes the logic for when <see cref="P:PrijimackyApp.ViewModels.LessonTreeViewModel.Category"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:PrijimackyApp.ViewModels.LessonTreeViewModel.Category"/> is changed.</remarks>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.LessonTreeViewModel.startLessonCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.LessonTreeViewModel.StartLessonCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.LessonTreeViewModel.StartLessonCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.LessonTreeViewModel.StartLesson(System.Int32)"/>.</summary>
+        </member>
+        <member name="T:PrijimackyApp.ViewModels.OnboardingViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.OnboardingViewModel.UserName">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.OnboardingViewModel._userName"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.OnboardingViewModel.SelectedExamType">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.OnboardingViewModel._selectedExamType"/>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.OnboardingViewModel.completeOnboardingCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.OnboardingViewModel.CompleteOnboardingCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.OnboardingViewModel.CompleteOnboardingCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.OnboardingViewModel.CompleteOnboarding"/>.</summary>
+        </member>
+        <member name="T:PrijimackyApp.ViewModels.QuizViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.QuizViewModel.Category">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.QuizViewModel._category"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.QuizViewModel.LessonNumber">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.QuizViewModel._lessonNumber"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.QuizViewModel.CurrentQuestionIndex">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.QuizViewModel._currentQuestionIndex"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.QuizViewModel.CorrectAnswers">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.QuizViewModel._correctAnswers"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.QuizViewModel.Questions">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.QuizViewModel._questions"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.QuizViewModel.CurrentQuestion">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.QuizViewModel._currentQuestion"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.QuizViewModel.IsAnswered">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.QuizViewModel._isAnswered"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.QuizViewModel.QuizCompleted">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.QuizViewModel._quizCompleted"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.QuizViewModel.EarnedStars">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.QuizViewModel._earnedStars"/>
+        </member>
+        <member name="M:PrijimackyApp.ViewModels.QuizViewModel.OnCategoryChanged(System.String)">
+            <summary>Executes the logic for when <see cref="P:PrijimackyApp.ViewModels.QuizViewModel.Category"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:PrijimackyApp.ViewModels.QuizViewModel.Category"/> is changed.</remarks>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.QuizViewModel.selectAnswerCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.QuizViewModel.SelectAnswerCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.QuizViewModel.SelectAnswerCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.QuizViewModel.SelectAnswer(System.String)"/>.</summary>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.QuizViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.QuizViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.QuizViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.QuizViewModel.GoBack"/>.</summary>
+        </member>
+        <member name="T:PrijimackyApp.ViewModels.ShopViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.ShopViewModel.ShopItems">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.ShopViewModel._shopItems"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.ShopViewModel.IsProcessing">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.ShopViewModel._isProcessing"/>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.ShopViewModel.purchaseItemCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.ShopViewModel.PurchaseItemCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.ShopViewModel.PurchaseItemCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.ShopViewModel.PurchaseItem(PrijimackyApp.Models.ShopItem)"/>.</summary>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.ShopViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.ShopViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.ShopViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.ShopViewModel.GoBack"/>.</summary>
+        </member>
+        <member name="T:PrijimackyApp.ViewModels.TestViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.TestViewModel.TestOutput">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.TestViewModel._testOutput"/>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.TestViewModel.Users">
+            <inheritdoc cref="F:PrijimackyApp.ViewModels.TestViewModel._users"/>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.TestViewModel.testCreateUserCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.TestViewModel.TestCreateUserCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.TestViewModel.TestCreateUserCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.TestViewModel.TestCreateUser"/>.</summary>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.TestViewModel.testAddXPCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.TestViewModel.TestAddXPCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.TestViewModel.TestAddXPCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.TestViewModel.TestAddXP"/>.</summary>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.TestViewModel.testSaveLessonCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.TestViewModel.TestSaveLessonCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.TestViewModel.TestSaveLessonCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.TestViewModel.TestSaveLesson"/>.</summary>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.TestViewModel.testUseHeartCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.TestViewModel.TestUseHeartCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.TestViewModel.TestUseHeartCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.TestViewModel.TestUseHeart"/>.</summary>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.TestViewModel.testRegenerateHeartsCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.TestViewModel.TestRegenerateHeartsCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.TestViewModel.TestRegenerateHeartsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.TestViewModel.TestRegenerateHearts"/>.</summary>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.TestViewModel.loadUsersCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.TestViewModel.LoadUsersCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.TestViewModel.LoadUsersCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.TestViewModel.LoadUsers"/>.</summary>
+        </member>
+        <member name="F:PrijimackyApp.ViewModels.TestViewModel.clearDatabaseCommand">
+            <summary>The backing field for <see cref="P:PrijimackyApp.ViewModels.TestViewModel.ClearDatabaseCommand"/>.</summary>
+        </member>
+        <member name="P:PrijimackyApp.ViewModels.TestViewModel.ClearDatabaseCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PrijimackyApp.ViewModels.TestViewModel.ClearDatabase"/>.</summary>
+        </member>
+        <member name="T:PrijimackyApp.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.UserName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "UserName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TotalXP">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TotalXP" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Streak">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Streak" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CurrentHearts">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CurrentHearts" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.MaxHearts">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "MaxHearts" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Categories">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Categories" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Category">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Category" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CategoryName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CategoryName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CategoryIcon">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CategoryIcon" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Lessons">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Lessons" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedExamType">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedExamType" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.LessonNumber">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "LessonNumber" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CurrentQuestionIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CurrentQuestionIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CorrectAnswers">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CorrectAnswers" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Questions">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Questions" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CurrentQuestion">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CurrentQuestion" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsAnswered">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsAnswered" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.QuizCompleted">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "QuizCompleted" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.EarnedStars">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "EarnedStars" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ShopItems">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ShopItems" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsProcessing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsProcessing" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TestOutput">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TestOutput" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Users">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Users" generated properties.</summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.UserName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "UserName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TotalXP">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TotalXP" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Streak">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Streak" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CurrentHearts">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CurrentHearts" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.MaxHearts">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "MaxHearts" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Categories">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Categories" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Category">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Category" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CategoryName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CategoryName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CategoryIcon">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CategoryIcon" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Lessons">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Lessons" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedExamType">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedExamType" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.LessonNumber">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "LessonNumber" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CurrentQuestionIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CurrentQuestionIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CorrectAnswers">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CorrectAnswers" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Questions">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Questions" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CurrentQuestion">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CurrentQuestion" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsAnswered">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsAnswered" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.QuizCompleted">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "QuizCompleted" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.EarnedStars">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "EarnedStars" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ShopItems">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ShopItems" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsProcessing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsProcessing" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TestOutput">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TestOutput" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Users">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Users" generated properties.</summary>
+        </member>
+    </members>
+</doc>
